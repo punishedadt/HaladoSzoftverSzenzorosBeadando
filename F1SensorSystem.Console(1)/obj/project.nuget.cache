@@ -1,0 +1,11 @@
+{
+  "version": 2,
+  "dgSpecHash": "b1PSNr042Hk=",
+  "success": true,
+  "projectFilePath": "C:\\Users\\horva\\source\\repos\\HaladoSzoftverSzenzorosBeadando\\F1SensorSystem.Console(1)\\F1SensorSystem.Console.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\horva\\.nuget\\packages\\litedb\\5.0.21\\litedb.5.0.21.nupkg.sha512",
+    "C:\\Users\\horva\\.nuget\\packages\\system.buffers\\4.5.1\\system.buffers.4.5.1.nupkg.sha512"
+  ],
+  "logs": []
+}

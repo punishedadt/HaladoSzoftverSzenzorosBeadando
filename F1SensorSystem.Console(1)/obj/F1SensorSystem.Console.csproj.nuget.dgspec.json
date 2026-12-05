@@ -1,0 +1,122 @@
+{
+  "format": 1,
+  "restore": {
+    "C:\\Users\\horva\\source\\repos\\HaladoSzoftverSzenzorosBeadando\\F1SensorSystem.Console(1)\\F1SensorSystem.Console.csproj": {}
+  },
+  "projects": {
+    "C:\\Users\\horva\\source\\repos\\HaladoSzoftverSzenzorosBeadando\\F1SensorSystem.Console(1)\\F1SensorSystem.Console.csproj": {
+      "version": "1.0.0",
+      "restore": {
+        "projectUniqueName": "C:\\Users\\horva\\source\\repos\\HaladoSzoftverSzenzorosBeadando\\F1SensorSystem.Console(1)\\F1SensorSystem.Console.csproj",
+        "projectName": "F1SensorSystem.Console",
+        "projectPath": "C:\\Users\\horva\\source\\repos\\HaladoSzoftverSzenzorosBeadando\\F1SensorSystem.Console(1)\\F1SensorSystem.Console.csproj",
+        "packagesPath": "C:\\Users\\horva\\.nuget\\packages\\",
+        "outputPath": "C:\\Users\\horva\\source\\repos\\HaladoSzoftverSzenzorosBeadando\\F1SensorSystem.Console(1)\\obj\\",
+        "projectStyle": "PackageReference",
+        "fallbackFolders": [
+          "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
+        ],
+        "configFilePaths": [
+          "C:\\Users\\horva\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
+          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
+        ],
+        "originalTargetFrameworks": [
+          "net8.0"
+        ],
+        "sources": {
+          "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
+          "https://api.nuget.org/v3/index.json": {}
+        },
+        "frameworks": {
+          "net8.0": {
+            "targetAlias": "net8.0",
+            "projectReferences": {
+              "C:\\Users\\horva\\source\\repos\\HaladoSzoftverSzenzorosBeadando\\F1SensorSystem.Models\\F1SensorSystem.Models.csproj": {
+                "projectPath": "C:\\Users\\horva\\source\\repos\\HaladoSzoftverSzenzorosBeadando\\F1SensorSystem.Models\\F1SensorSystem.Models.csproj"
+              },
+              "C:\\Users\\horva\\source\\repos\\HaladoSzoftverSzenzorosBeadando\\F1SensorSystem.Simulation(1)\\F1SensorSystem.Simulation.csproj": {
+                "projectPath": "C:\\Users\\horva\\source\\repos\\HaladoSzoftverSzenzorosBeadando\\F1SensorSystem.Simulation(1)\\F1SensorSystem.Simulation.csproj"
+              }
+            }
+          }
+        },
+        "warningProperties": {
+          "warnAsError": [
+            "NU1605"
+          ]
+        },
+        "restoreAuditProperties": {
+          "enableAudit": "true",
+          "auditLevel": "low",
+          "auditMode": "direct"
+        },
+        "SdkAnalysisLevel": "9.0.300"
+      },
+      "frameworks": {
+        "net8.0": {
+          "targetAlias": "net8.0",
+          "dependencies": {
+            "LiteDB": {
+              "target": "Package",
+              "version": "[5.0.21, )"
+            }
+          },
+          "imports": [
+            "net461",
+            "net462",
+            "net47",
+            "net471",
+            "net472",
+            "net48",
+            "net481"
+          ],
+          "assetTargetFallback": true,
+          "warn": true,
+          "frameworkReferences": {
+            "Microsoft.NETCore.App": {
+              "privateAssets": "all"
+            }
+          },
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\9.0.305/PortableRuntimeIdentifierGraph.json"
+        }
+      }
+    },
+    "C:\\Users\\horva\\source\\repos\\HaladoSzoftverSzenzorosBeadando\\F1SensorSystem.Models\\F1SensorSystem.Models.csproj": {
+      "restore": {
+        "projectUniqueName": "C:\\Users\\horva\\source\\repos\\HaladoSzoftverSzenzorosBeadando\\F1SensorSystem.Models\\F1SensorSystem.Models.csproj",
+        "projectName": "F1SensorSystem.Models",
+        "projectPath": "C:\\Users\\horva\\source\\repos\\HaladoSzoftverSzenzorosBeadando\\F1SensorSystem.Models\\F1SensorSystem.Models.csproj",
+        "UsingMicrosoftNETSdk": false,
+        "frameworks": {
+          "net472": {
+            "projectReferences": {}
+          }
+        }
+      },
+      "frameworks": {
+        "net472": {}
+      }
+    },
+    "C:\\Users\\horva\\source\\repos\\HaladoSzoftverSzenzorosBeadando\\F1SensorSystem.Simulation(1)\\F1SensorSystem.Simulation.csproj": {
+      "restore": {
+        "projectUniqueName": "C:\\Users\\horva\\source\\repos\\HaladoSzoftverSzenzorosBeadando\\F1SensorSystem.Simulation(1)\\F1SensorSystem.Simulation.csproj",
+        "projectName": "F1SensorSystem.Simulation",
+        "projectPath": "C:\\Users\\horva\\source\\repos\\HaladoSzoftverSzenzorosBeadando\\F1SensorSystem.Simulation(1)\\F1SensorSystem.Simulation.csproj",
+        "UsingMicrosoftNETSdk": false,
+        "frameworks": {
+          "net472": {
+            "projectReferences": {
+              "C:\\Users\\horva\\source\\repos\\HaladoSzoftverSzenzorosBeadando\\F1SensorSystem.Models\\F1SensorSystem.Models.csproj": {
+                "projectPath": "C:\\Users\\horva\\source\\repos\\HaladoSzoftverSzenzorosBeadando\\F1SensorSystem.Models\\F1SensorSystem.Models.csproj"
+              }
+            }
+          }
+        }
+      },
+      "frameworks": {
+        "net472": {}
+      }
+    }
+  }
+}

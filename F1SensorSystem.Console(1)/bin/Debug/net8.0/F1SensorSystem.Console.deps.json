@@ -1,0 +1,55 @@
+{
+  "runtimeTarget": {
+    "name": ".NETCoreApp,Version=v8.0",
+    "signature": ""
+  },
+  "compilationOptions": {},
+  "targets": {
+    ".NETCoreApp,Version=v8.0": {
+      "F1SensorSystem.Console/1.0.0": {
+        "dependencies": {
+          "F1SensorSystem.Models": "1.0.0",
+          "F1SensorSystem.Simulation": "1.0.0"
+        },
+        "runtime": {
+          "F1SensorSystem.Console.dll": {}
+        }
+      },
+      "F1SensorSystem.Models/1.0.0": {
+        "runtime": {
+          "F1SensorSystem.Models.dll": {
+            "assemblyVersion": "1.0.0.0",
+            "fileVersion": "1.0.0.0"
+          }
+        }
+      },
+      "F1SensorSystem.Simulation/1.0.0": {
+        "dependencies": {
+          "F1SensorSystem.Models": "1.0.0"
+        },
+        "runtime": {
+          "F1SensorSystem.Simulation(1).dll": {
+            "fileVersion": "0.0.0.0"
+          }
+        }
+      }
+    }
+  },
+  "libraries": {
+    "F1SensorSystem.Console/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "F1SensorSystem.Models/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "F1SensorSystem.Simulation/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    }
+  }
+}

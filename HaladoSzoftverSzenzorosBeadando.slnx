@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="HaladoSzoftverSzenzorosBeadando/SzenzorHalozat.csproj" />
+  <Project Path="Services/Services.csproj" />
+</Solution>

@@ -1,4 +1,5 @@
 <Solution>
-  <Project Path="HaladoSzoftverSzenzorosBeadando/SzenzorHalozat.csproj" />
-  <Project Path="Services/Services.csproj" />
+  <Project Path="F1SensorSystem.Console(1)/F1SensorSystem.Console.csproj" />
+  <Project Path="F1SensorSystem.Models/F1SensorSystem.Models.csproj" Id="9586dad0-dfe1-4f89-884b-cac16116ae2b" />
+  <Project Path="F1SensorSystem.Simulation(1)/F1SensorSystem.Simulation.csproj" Id="b06f8603-ccb0-48fc-8352-bc7abddf770d" />
 </Solution>

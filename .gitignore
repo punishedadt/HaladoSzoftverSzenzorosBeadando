@@ -1,0 +1,13 @@
+# Visual Studio
+.vs/
+
+# Build fájlok
+**/bin/
+**/obj/
+
+# Felhasználói beállítások
+*.user
+*.suo
+
+# Helyi adatbázisok
+*.db

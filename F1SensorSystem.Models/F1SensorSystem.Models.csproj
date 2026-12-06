@@ -41,11 +41,11 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="Autó.cs" />
-    <Compile Include="MeresiAdat.cs" />
+    <Compile Include="Models\Autó.cs" />
+    <Compile Include="Models\MeresiAdat.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Riasztas.cs" />
-    <Compile Include="SzenzorTipus.cs" />
+    <Compile Include="Enums\SzenzorTipus.cs" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

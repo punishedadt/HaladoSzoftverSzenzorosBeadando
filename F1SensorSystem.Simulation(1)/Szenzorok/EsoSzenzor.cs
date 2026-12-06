@@ -3,10 +3,22 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using F1SensorSystem.Models.Enums;
 
-namespace F1SensorSystem.Simulation_1_.Szenzorok
+namespace F1SensorSystem.Simulation.Sensors
 {
-    internal class EsoSzenzor
+    public class EsoSzenzor : Szenzor
     {
+        private static Random random = new Random();
+
+        public EsoSzenzor(string szenzorId, string palyaszakasz)
+            : base(szenzorId, palyaszakasz, SzenzorTipus.Eso, "mm/h")
+        {
+        }
+
+        protected override double MeresiErtekGeneralasa()
+        {
+            return random.Next(0, 31);
+        }
     }
 }

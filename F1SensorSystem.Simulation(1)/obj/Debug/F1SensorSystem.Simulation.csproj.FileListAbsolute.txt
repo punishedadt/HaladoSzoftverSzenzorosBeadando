@@ -16,3 +16,12 @@ C:\Users\horva\source\repos\HaladoSzoftverSzenzorBeadando0.1\F1SensorSystem.Simu
 C:\Users\horva\source\repos\HaladoSzoftverSzenzorBeadando0.1\F1SensorSystem.Simulation(1)\obj\Debug\F1Sensor.9C0DF358.Up2Date
 C:\Users\horva\source\repos\HaladoSzoftverSzenzorBeadando0.1\F1SensorSystem.Simulation(1)\obj\Debug\F1SensorSystem.Simulation(1).dll
 C:\Users\horva\source\repos\HaladoSzoftverSzenzorBeadando0.1\F1SensorSystem.Simulation(1)\obj\Debug\F1SensorSystem.Simulation(1).pdb
+C:\Users\Asus\source\repos\HaladoSzoftverSzenzorosBeadando0.2\F1SensorSystem.Simulation(1)\bin\Debug\F1SensorSystem.Simulation(1).dll
+C:\Users\Asus\source\repos\HaladoSzoftverSzenzorosBeadando0.2\F1SensorSystem.Simulation(1)\bin\Debug\F1SensorSystem.Simulation(1).pdb
+C:\Users\Asus\source\repos\HaladoSzoftverSzenzorosBeadando0.2\F1SensorSystem.Simulation(1)\bin\Debug\F1SensorSystem.Models.dll
+C:\Users\Asus\source\repos\HaladoSzoftverSzenzorosBeadando0.2\F1SensorSystem.Simulation(1)\bin\Debug\F1SensorSystem.Models.pdb
+C:\Users\Asus\source\repos\HaladoSzoftverSzenzorosBeadando0.2\F1SensorSystem.Simulation(1)\obj\Debug\F1SensorSystem.Simulation.csproj.AssemblyReference.cache
+C:\Users\Asus\source\repos\HaladoSzoftverSzenzorosBeadando0.2\F1SensorSystem.Simulation(1)\obj\Debug\F1SensorSystem.Simulation.csproj.CoreCompileInputs.cache
+C:\Users\Asus\source\repos\HaladoSzoftverSzenzorosBeadando0.2\F1SensorSystem.Simulation(1)\obj\Debug\F1Sensor.9C0DF358.Up2Date
+C:\Users\Asus\source\repos\HaladoSzoftverSzenzorosBeadando0.2\F1SensorSystem.Simulation(1)\obj\Debug\F1SensorSystem.Simulation(1).dll
+C:\Users\Asus\source\repos\HaladoSzoftverSzenzorosBeadando0.2\F1SensorSystem.Simulation(1)\obj\Debug\F1SensorSystem.Simulation(1).pdb

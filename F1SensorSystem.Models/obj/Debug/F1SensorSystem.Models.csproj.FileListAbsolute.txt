@@ -10,3 +10,9 @@ C:\Users\horva\source\repos\HaladoSzoftverSzenzorBeadando0.1\F1SensorSystem.Mode
 C:\Users\horva\source\repos\HaladoSzoftverSzenzorBeadando0.1\F1SensorSystem.Models\obj\Debug\F1SensorSystem.Models.csproj.CoreCompileInputs.cache
 C:\Users\horva\source\repos\HaladoSzoftverSzenzorBeadando0.1\F1SensorSystem.Models\obj\Debug\F1SensorSystem.Models.dll
 C:\Users\horva\source\repos\HaladoSzoftverSzenzorBeadando0.1\F1SensorSystem.Models\obj\Debug\F1SensorSystem.Models.pdb
+C:\Users\Asus\source\repos\HaladoSzoftverSzenzorosBeadando0.2\F1SensorSystem.Models\bin\Debug\F1SensorSystem.Models.dll
+C:\Users\Asus\source\repos\HaladoSzoftverSzenzorosBeadando0.2\F1SensorSystem.Models\bin\Debug\F1SensorSystem.Models.pdb
+C:\Users\Asus\source\repos\HaladoSzoftverSzenzorosBeadando0.2\F1SensorSystem.Models\obj\Debug\F1SensorSystem.Models.csproj.AssemblyReference.cache
+C:\Users\Asus\source\repos\HaladoSzoftverSzenzorosBeadando0.2\F1SensorSystem.Models\obj\Debug\F1SensorSystem.Models.csproj.CoreCompileInputs.cache
+C:\Users\Asus\source\repos\HaladoSzoftverSzenzorosBeadando0.2\F1SensorSystem.Models\obj\Debug\F1SensorSystem.Models.dll
+C:\Users\Asus\source\repos\HaladoSzoftverSzenzorosBeadando0.2\F1SensorSystem.Models\obj\Debug\F1SensorSystem.Models.pdb

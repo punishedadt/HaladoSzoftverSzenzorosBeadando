@@ -6,6 +6,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using F1SensorSystem.Simulation.Esemenyek;
 
 namespace F1SensorSystem.Simulation
 {
@@ -13,6 +14,10 @@ namespace F1SensorSystem.Simulation
     {
         private List<Szenzor> szenzorok;
 
+
+        public event MeresiEsemenyKezelo UjMeresErkezett;
+
+        public event KritikusEsemenyKezelo KritikusErtek;
         public Szimulacio()
         {
             szenzorok = new List<Szenzor>();
@@ -43,9 +48,51 @@ namespace F1SensorSystem.Simulation
                 }
 
                 eredmenyek.Add(adat);
+                UjMeresErkezett?.Invoke(adat);
+
+                KritikusErtekEllenorzese(adat);
             }
 
             return eredmenyek;
         }
+
+        private void KritikusErtekEllenorzese(MeresiAdat adat)
+        {
+            string uzenet = null;
+
+            switch (adat.SzenzorTipus)
+            {
+                case SzenzorTipus.Sebesseg:
+                    if (adat.Ertek > 350)
+                        uzenet = "Kiemelkedoen magas sebesseg!";
+                    break;
+
+                case SzenzorTipus.Szel:
+                    if (adat.Ertek > 60)
+                        uzenet = "Eros szel eszlelve!";
+                    break;
+
+                case SzenzorTipus.Homerseklet:
+                    if (adat.Ertek > 40)
+                        uzenet = "Magas homerseklet!";
+                    break;
+
+                case SzenzorTipus.Eso:
+                    if (adat.Ertek > 10)
+                        uzenet = "Eros eso eszlelve!";
+                    break;
+
+                case SzenzorTipus.Paratartalom:
+                    if (adat.Ertek > 90)
+                        uzenet = "Magas paratartalom!";
+                    break;
+            }
+
+            if (uzenet != null)
+            {
+                KritikusErtek?.Invoke(adat, uzenet);
+            }
+        }
+
     }
 }

@@ -1,56 +1,89 @@
 ﻿// See https://aka.ms/new-console-template for more information
+
+
+using System;
 using F1SensorSystem.Models;
-using F1SensorSystem.Models.Enums;
 using F1SensorSystem.Simulation;
+using F1SensorSystem.ConsoleApp.Services;
 
-Auto auto = new Auto("CAR_44", "Versenyzo_1", 44);
-
-MeresiAdat meres = new MeresiAdat(
-    "SEB_01",
-    SzenzorTipus.Sebesseg,
-    "S3",
-    285.5,
-    "km/h",
-    auto.AutoId
-);
-
-Console.WriteLine("=== F1 SZENZOR TESZT ===");
-
-Console.WriteLine($"Autó: {auto.AutoId}");
-Console.WriteLine($"Rajtszám: {auto.Rajtszam}");
-
-Console.WriteLine($"Szenzor: {meres.SzenzorId}");
-Console.WriteLine($"Típus: {meres.SzenzorTipus}");
-Console.WriteLine($"Pályaszakasz: {meres.Palyaszakasz}");
-Console.WriteLine($"Mért érték: {meres.Ertek} {meres.Mertekegyseg}");
-Console.WriteLine($"Időpont: {meres.Idopont}");
-Console.WriteLine($"Autóazonosító: {meres.AutoId}");
-
-
-// Szimuláció létrehozása
-Szimulacio szimulacio = new Szimulacio();
-
-// Egy mérési ciklus elindítása
-List<MeresiAdat> meresek = szimulacio.MeresiCiklus();
-
-Console.WriteLine("=== F1 SZENZORHALOZAT ===");
-Console.WriteLine("Meresi eredmenyek:");
-Console.WriteLine();
-
-// Mérési eredmények megjelenítése
-foreach (MeresiAdat adat in meresek)
+namespace F1SensorSystem.ConsoleApp
 {
-    Console.WriteLine(
-        "Szenzor: " + adat.SzenzorId +
-        " | Tipus: " + adat.SzenzorTipus +
-        " | Palyaszakasz: " + adat.Palyaszakasz +
-        " | Ertek: " + adat.Ertek +
-        " " + adat.Mertekegyseg +
-        " | Auto: " + (adat.AutoId ?? "-")
-    );
+    class Program
+    {
+        static void Main(string[] args)
+        {
+            Szimulacio szimulacio = new Szimulacio();
+            Adatgyujto adatgyujto = new Adatgyujto();
+            RiasztasKezelo riasztasKezelo = new RiasztasKezelo();
+
+            // Mérési események
+            szimulacio.UjMeresErkezett += adatgyujto.AdatFogadas;
+            szimulacio.UjMeresErkezett += MeresMegjelenitese;
+
+            // Riasztási események
+            szimulacio.KritikusErtek += riasztasKezelo.RiasztasFogadas;
+            szimulacio.KritikusErtek += RiasztasMegjelenitese;
+
+            Console.WriteLine("=== F1 SZENZORHALOZAT ===");
+            Console.WriteLine();
+
+            // Mérési ciklusok
+            for (int i = 1; i <= 3; i++)
+            {
+                Console.WriteLine($"=== {i}. MERESI CIKLUS ===");
+
+                szimulacio.MeresiCiklus();
+
+                Console.WriteLine();
+            }
+
+            // Összesítés
+            Console.WriteLine("=== OSSZESITES ===");
+
+            Console.WriteLine(
+                $"Meresek szama: {adatgyujto.MeresekSzama()}");
+
+            Console.WriteLine(
+                $"Riasztasok szama: {riasztasKezelo.RiasztasokSzama()}");
+
+            Console.WriteLine();
+
+            // Riasztási előzmények
+            Console.WriteLine("=== RIASZTASI ELOZMENYEK ===");
+
+            foreach (Riasztas riasztas in riasztasKezelo.OsszesRiasztas())
+            {
+                Console.WriteLine(
+                    $"{riasztas.Idopont:HH:mm:ss} | " +
+                    $"{riasztas.Meres.SzenzorId} | " +
+                    $"{riasztas.Meres.Palyaszakasz} | " +
+                    $"{riasztas.Meres.Ertek} " +
+                    $"{riasztas.Meres.Mertekegyseg} | " +
+                    $"{riasztas.Uzenet}");
+            }
+
+            Console.ReadKey();
+        }
+
+        static void MeresMegjelenitese(MeresiAdat adat)
+        {
+            Console.WriteLine(
+                $"[MERES] {adat.SzenzorId} | " +
+                $"{adat.Palyaszakasz} | " +
+                $"{adat.Ertek} {adat.Mertekegyseg}");
+        }
+
+        static void RiasztasMegjelenitese(
+            MeresiAdat adat, string uzenet)
+        {
+            Console.ForegroundColor = ConsoleColor.Red;
+
+            Console.WriteLine(
+                $"[RIASZTAS] {adat.SzenzorId} | " +
+                $"{adat.Ertek} {adat.Mertekegyseg} | " +
+                $"{uzenet}");
+
+            Console.ResetColor();
+        }
+    }
 }
-
-Console.WriteLine();
-Console.WriteLine("Osszes meres: " + meresek.Count);
-
-Console.ReadKey();

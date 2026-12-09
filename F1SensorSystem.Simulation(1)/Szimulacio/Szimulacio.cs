@@ -12,45 +12,63 @@ namespace F1SensorSystem.Simulation
 {
     public class Szimulacio
     {
-        private List<Szenzor> szenzorok;
-
+        private readonly List<Szenzor> szenzorok;
+        private readonly List<Auto> autok;
 
         public event MeresiEsemenyKezelo UjMeresErkezett;
-
         public event KritikusEsemenyKezelo KritikusErtek;
+
         public Szimulacio()
         {
-            szenzorok = new List<Szenzor>();
+            szenzorok = new List<Szenzor>
+            {
+                new SebessegSzenzor("SEB_01", "S1"),
+                new SebessegSzenzor("SEB_02", "S2"),
+                new SzelSzenzor("SZEL_01", "S1"),
+                new HomersekletSzenzor("HOM_01", "S1"),
+                new EsoSzenzor("ESO_01", "S2"),
+                new ParatartalomSzenzor("PAR_01", "S3")
+            };
 
-            szenzorok.Add(new SebessegSzenzor("SEB_01", "S1"));
-            szenzorok.Add(new SebessegSzenzor("SEB_02", "S2"));
-            szenzorok.Add(new SzelSzenzor("SZEL_01", "S1"));
-            szenzorok.Add(new HomersekletSzenzor("HOM_01", "S1"));
-            szenzorok.Add(new EsoSzenzor("ESO_01", "S2"));
-            szenzorok.Add(new ParatartalomSzenzor("PAR_01", "S3"));
+            autok = new List<Auto>
+            {
+                new Auto("CAR_44", "Lewis Hamilton", 44),
+                new Auto("CAR_16", "Charles Leclerc", 16),
+                new Auto("CAR_4", "Lando Norris", 4)
+            };
         }
 
         public List<MeresiAdat> MeresiCiklus()
         {
-            List<MeresiAdat> eredmenyek = new List<MeresiAdat>();
+            List<MeresiAdat> eredmenyek =
+                new List<MeresiAdat>();
 
             foreach (Szenzor szenzor in szenzorok)
             {
-                MeresiAdat adat;
-
                 if (szenzor.Tipus == SzenzorTipus.Sebesseg)
                 {
-                    adat = szenzor.MerestVegez("CAR_44");
+                    foreach (Auto auto in autok)
+                    {
+                        MeresiAdat adat =
+                            szenzor.MerestVegez(auto.AutoId);
+
+                        eredmenyek.Add(adat);
+
+                        UjMeresErkezett?.Invoke(adat);
+
+                        KritikusErtekEllenorzese(adat);
+                    }
                 }
                 else
                 {
-                    adat = szenzor.MerestVegez();
+                    MeresiAdat adat = szenzor.MerestVegez();
+
+                    eredmenyek.Add(adat);
+
+                    UjMeresErkezett?.Invoke(adat);
+
+                    KritikusErtekEllenorzese(adat);
                 }
-
-                eredmenyek.Add(adat);
-                UjMeresErkezett?.Invoke(adat);
-
-                KritikusErtekEllenorzese(adat);
             }
 
             return eredmenyek;
@@ -64,27 +82,27 @@ namespace F1SensorSystem.Simulation
             {
                 case SzenzorTipus.Sebesseg:
                     if (adat.Ertek > 350)
-                        uzenet = "Kiemelkedoen magas sebesseg!";
+                        uzenet = "350 km/h feletti sebesség, derating bekapcsolása!";
                     break;
 
                 case SzenzorTipus.Szel:
                     if (adat.Ertek > 60)
-                        uzenet = "Eros szel eszlelve!";
+                        uzenet = "Erős szél észlelve!";
                     break;
 
                 case SzenzorTipus.Homerseklet:
                     if (adat.Ertek > 40)
-                        uzenet = "Magas homerseklet!";
+                        uzenet = "Magas hőmérséklet!";
                     break;
 
                 case SzenzorTipus.Eso:
                     if (adat.Ertek > 10)
-                        uzenet = "Eros eso eszlelve!";
+                        uzenet = "Álló víz alakulhat ki a pályán!";
                     break;
 
                 case SzenzorTipus.Paratartalom:
                     if (adat.Ertek > 90)
-                        uzenet = "Magas paratartalom!";
+                        uzenet = "Magas páratartalom miatt eső közeledhet!";
                     break;
             }
 
@@ -93,6 +111,5 @@ namespace F1SensorSystem.Simulation
                 KritikusErtek?.Invoke(adat, uzenet);
             }
         }
-
     }
 }

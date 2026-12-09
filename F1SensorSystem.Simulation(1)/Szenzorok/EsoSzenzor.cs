@@ -9,8 +9,6 @@ namespace F1SensorSystem.Simulation.Sensors
 {
     public class EsoSzenzor : Szenzor
     {
-        private static Random random = new Random();
-
         public EsoSzenzor(string szenzorId, string palyaszakasz)
             : base(szenzorId, palyaszakasz, SzenzorTipus.Eso, "mm/h")
         {

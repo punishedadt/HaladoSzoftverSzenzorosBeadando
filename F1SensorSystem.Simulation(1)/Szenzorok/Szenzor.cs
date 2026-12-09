@@ -45,5 +45,6 @@ namespace F1SensorSystem.Simulation.Sensors
                 autoId
             );
         }
+        protected static readonly Random random = new Random();
     }
 }

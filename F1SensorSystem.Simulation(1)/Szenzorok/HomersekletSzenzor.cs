@@ -9,7 +9,6 @@ namespace F1SensorSystem.Simulation.Sensors
 {
     public class HomersekletSzenzor : Szenzor
     {
-        private static Random random = new Random();
 
         public HomersekletSzenzor(string szenzorId, string palyaszakasz)
             : base(szenzorId, palyaszakasz, SzenzorTipus.Homerseklet, "°C")

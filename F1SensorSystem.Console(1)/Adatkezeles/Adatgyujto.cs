@@ -5,6 +5,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Collections.Generic;
 using F1SensorSystem.Models;
+using F1SensorSystem.ConsoleApp.Adatkezeles;
 
 namespace F1SensorSystem.ConsoleApp.Services
 {
@@ -12,13 +13,19 @@ namespace F1SensorSystem.ConsoleApp.Services
     {
         private readonly List<MeresiAdat> meresek;
 
-        public Adatgyujto()
+        private readonly AdatbazisKezelo adatbazis;
+
+        public Adatgyujto(AdatbazisKezelo adatbazis)
         {
+            this.adatbazis = adatbazis;
+
             meresek = new List<MeresiAdat>();
         }
 
         public void AdatFogadas(MeresiAdat adat)
         {
+            adatbazis.MeresMentese(adat);
+
             meresek.Add(adat);
         }
 

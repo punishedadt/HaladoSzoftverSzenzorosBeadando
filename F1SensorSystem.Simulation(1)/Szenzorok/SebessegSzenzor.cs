@@ -9,7 +9,6 @@ namespace F1SensorSystem.Simulation.Sensors
 {
     public class SebessegSzenzor : Szenzor
     {
-        private static Random random = new Random();
 
         public SebessegSzenzor(string szenzorId, string palyaszakasz)
             : base(szenzorId, palyaszakasz, SzenzorTipus.Sebesseg, "km/h")

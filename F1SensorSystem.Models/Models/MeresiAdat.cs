@@ -41,6 +41,9 @@ namespace F1SensorSystem.Models
             Idopont = DateTime.Now;
             AutoId = autoId;
         }
+        public MeresiAdat()
+        {
+        }
     }
 }
 

@@ -10,7 +10,8 @@
         "dependencies": {
           "F1SensorSystem.Models": "1.0.0",
           "F1SensorSystem.Simulation": "1.0.0",
-          "LiteDB": "5.0.21"
+          "LiteDB": "5.0.21",
+          "Newtonsoft.Json": "13.0.4"
         },
         "runtime": {
           "F1SensorSystem.Console.dll": {}
@@ -24,6 +25,14 @@
           "lib/netstandard2.0/LiteDB.dll": {
             "assemblyVersion": "5.0.21.0",
             "fileVersion": "5.0.21.0"
+          }
+        }
+      },
+      "Newtonsoft.Json/13.0.4": {
+        "runtime": {
+          "lib/net6.0/Newtonsoft.Json.dll": {
+            "assemblyVersion": "13.0.0.0",
+            "fileVersion": "13.0.4.30916"
           }
         }
       },
@@ -60,6 +69,13 @@
       "sha512": "sha512-ykJ7ffFl7P9YQKR/PLci6zupiLrsSCNkOTiw6OtzntH7d2kCYp5L1+3a/pksKgTEHcJBoPXFtg7VZSGVBseN9w==",
       "path": "litedb/5.0.21",
       "hashPath": "litedb.5.0.21.nupkg.sha512"
+    },
+    "Newtonsoft.Json/13.0.4": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-pdgNNMai3zv51W5aq268sujXUyx7SNdE2bj1wZcWjAQrKMFZV260lbqYop1d2GM67JI1huLRwxo9ZqnfF/lC6A==",
+      "path": "newtonsoft.json/13.0.4",
+      "hashPath": "newtonsoft.json.13.0.4.nupkg.sha512"
     },
     "System.Buffers/4.5.1": {
       "type": "package",

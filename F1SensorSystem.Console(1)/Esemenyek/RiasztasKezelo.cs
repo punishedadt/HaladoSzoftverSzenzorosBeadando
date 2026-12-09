@@ -5,6 +5,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Collections.Generic;
 using F1SensorSystem.Models;
+using F1SensorSystem.ConsoleApp.Adatkezeles;
 
 namespace F1SensorSystem.ConsoleApp.Services
 {
@@ -12,8 +13,12 @@ namespace F1SensorSystem.ConsoleApp.Services
     {
         private readonly List<Riasztas> riasztasok;
 
-        public RiasztasKezelo()
+        private readonly AdatbazisKezelo adatbazis;
+
+        public RiasztasKezelo(AdatbazisKezelo adatbazis)
         {
+            this.adatbazis = adatbazis;
+
             riasztasok = new List<Riasztas>();
         }
 
@@ -21,6 +26,8 @@ namespace F1SensorSystem.ConsoleApp.Services
             MeresiAdat meres, string uzenet)
         {
             Riasztas riasztas = new Riasztas(meres, uzenet);
+
+            adatbazis.RiasztasMentese(riasztas);
 
             riasztasok.Add(riasztas);
         }
@@ -41,4 +48,5 @@ namespace F1SensorSystem.ConsoleApp.Services
         }
     }
 }
+
 
